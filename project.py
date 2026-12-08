@@ -8,6 +8,12 @@ import matplotlib.pyplot as plt
 # 분석 조건: 시간에 따른 전자와 정공의 농도 및 전기전도도 변화
 # 이 조건으로 로트카–볼테라 응용 수학 모델, 계수의 의미, Python 시뮬레이션 코드를 설계해 줘.
 
+# 계수 설정
+Gn0 = 10
+Gp0 = 5
+kr = 0.01
+tau_n = 2
+tau_p = 4
 
 # # 전자와 정공의 생성 및 재결합 방정식
 # def lveq(t, y):
@@ -20,12 +26,6 @@ import matplotlib.pyplot as plt
 
 #     return np.array([dydt0, dydt1])
 
-# 조건 설정
-Gn0 = 10
-Gp0 = 5
-kr = 0.01
-tau_n = 2
-tau_p = 4
 
 
 # 반도체에 빛을 비추는 상황을 적용했을 때의 전하 운반자 농도 변화율
