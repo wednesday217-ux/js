@@ -1,18 +1,13 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
+# 코드 작성 전 Chat gpt에게 강의자료에서의 로트카-볼테라 코드 해석 내용을 물어봄
 
 # Chat gpt 프롬포트:
 # 대상 반도체: 실리콘(Si) 반도체
 # 분석 조건: 시간에 따른 전자와 정공의 농도 및 전기전도도 변화
 # 이 조건으로 로트카–볼테라 응용 수학 모델, 계수의 의미, Python 시뮬레이션 코드를 설계해 줘.
 
-# 조건 설정
-Gn0 = 10
-Gp0 = 5
-kr = 0.01
-tau_n = 2
-tau_p = 4
 
 # # 전자와 정공의 생성 및 재결합 방정식
 # def lveq(t, y):
@@ -25,6 +20,16 @@ tau_p = 4
 
 #     return np.array([dydt0, dydt1])
 
+# 조건 설정
+Gn0 = 10
+Gp0 = 5
+kr = 0.01
+tau_n = 2
+tau_p = 4
+
+
+# 반도체에 빛을 비추는 상황을 적용했을 때의 전하 운반자 농도 변화율
+# 파이썬 코드 구현을 물어봄
 def lveq(t, y):
     n = y[0]
     p = y[1]
@@ -43,7 +48,8 @@ def lveq(t, y):
     return np.array([dydt0, dydt1])
 
 
-# RK4 수치해석 함수
+# RK4 수치해석 함수 (강의자료 코드 활용)
+# 시간에 따른 농도 변화
 def RK4(f, h, t0, tmax, y0):
 
     n = int((tmax - t0)/h)
