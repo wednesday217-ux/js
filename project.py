@@ -1,9 +1,13 @@
-
 import numpy as np
 import matplotlib.pyplot as plt
 
 
-# 전자와 정공의 생성 및 재결합 방정식
+# Chat gpt 프롬포트:
+# 대상 반도체: 실리콘(Si) 반도체
+# 분석 조건: 시간에 따른 전자와 정공의 농도 및 전기전도도 변화
+# 이 조건으로 로트카–볼테라 응용 수학 모델, 계수의 의미, Python 시뮬레이션 코드를 설계해 줘.
+
+# 조건 설정
 Gn0 = 10
 Gp0 = 5
 kr = 0.01
@@ -25,7 +29,7 @@ def lveq(t, y):
     n = y[0]
     p = y[1]
 
-    # 5초 동안 빛을 비추고 이후에는 끔
+    # 5초 동안 빛을 비추고 이후에는 끔 (반복)
     if  (t % 10) < 5:
         Gn = Gn0
         Gp = Gp0
@@ -69,6 +73,7 @@ def RK4(f, h, t0, tmax, y0):
 
     return tsol, ysol
 
+# 초기조건
 h = 0.01
 t0, tmax = 0, 20
 y0 = np.array([0.0, 0.0])
